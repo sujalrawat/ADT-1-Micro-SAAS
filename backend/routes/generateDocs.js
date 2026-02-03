@@ -8,12 +8,13 @@ const router = express.Router();
 
 router.post("/generate-adt1", async (req, res) => {
   try {
-    const {HAS_OWN_AUDITOR,...formData } = req.body;
+    const { HAS_OWN_AUDITOR, ...formData } = req.body;
+    console.log(HAS_OWN_AUDITOR)
 
     const outputDir = "output";
     const zipPath = "ADT1_Documents.zip";
 
-    // Decide template folder based on auditor type
+    // ✅ Auditor-based template selection
     const templateBasePath = path.join(
       "templates",
       HAS_OWN_AUDITOR ? "Independent" : "Mohindra"
